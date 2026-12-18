@@ -31,17 +31,15 @@ THEME = "catppuccin"
 themes = {
     "catppuccin": {
         "base": "#24273a",
-         #"accent": "#f5c2e7"
-         #"accent2": "#C59CBA",
-         "accent": "#ef934d",
-         "accent2": "#8a5a2b",
-         "wallpaper": "/home/cloudpeea/Pictures/wallpapers/wallhaven-1jrelv.png",
+         "accent": "#4a6b6b",
+         "accent2": "#1a1a1a",
+         "wallpaper": "/home/cloudpeea/Pictures/wallpapers/omarchy-linux-4-0-0-beta3-last-horizon-blink.jpg",
     },
     "gruvbox": {
         "base": "#111111",
         "accent": "#fbf1c7",
         "accent2": "#d5c4a1",
-        "wallpaper": "~/.config/qtile/gruvbox.png",
+        "wallpaper": "/home/cloudpeea/Pictures/wallpapers/omarchy-linux-4-0-0-beta3-last-horizon-blink.jpg",
     }
 }
 
@@ -61,6 +59,7 @@ keys = [
     Key([mod], "f11", lazy.window.toggle_fullscreen(), desc="Fullscreen Window",),
     Key([mod], "f", lazy.window.toggle_floating(), desc="Float window"),
     Key([mod, "shift"], "Tab", lazy.layout.toggle_split(), desc="Show split windows",),   
+    Key([mod, "control"], "Escape", lazy.shutdown(), desc="Exit Qtile"),
     # Key([mod, "shift"], "q", lazy.layout.shuffle_down(), desc="Change layouts")
 
     # App Shortcuts
@@ -105,33 +104,30 @@ layouts = [
     # Typical Dynamic(?) Tiling
     layout.MonadTall(
         margin = 10,
-        border_normal = color_accent2,
-        border_focus = color_accent,
+        border_normal = "#1a1a1a",
+        border_focus = "#8b0000",
         border_width = 3,
-        ),
+    ),
 
     # Bsp-style tiling
     layout.Bsp(
         margin = 10,
-        border_normal = color_accent2,
-        border_focus = color_accent,
+        border_normal = "#1a1a1a",
+        border_focus = "#8b0000",
         border_width = 3,
-        ),
+    ),
 
     # Worse Dwindle
     layout.Spiral(
         margin = 10,
-        border_normal = color_accent2,
-        border_focus = color_accent,
+        border_normal = "#1a1a1a",
+        border_focus = "#8b0000",
         border_width = 3,
     ),
 
     # Fullscreen all apps
     layout.Max(
         margin = 10,
-        border_normal = color_accent2,
-        border_focus = color_accent,
-        border_width = 3,
     ),
 ]
 
@@ -205,7 +201,7 @@ for vt in range(1, 8):
     )
 '''
 
-groups = [Group(i) for i in "123456789"]
+groups = [Group(i) for i in "1234"]
 
 for i in groups:
     keys.extend(
@@ -230,6 +226,15 @@ for i in groups:
             #     desc="move focused window to group {}".format(i.name)),
         ]
     )
+
+from libqtile.config import Group, Match
+
+groups = [
+    Group("1", label="", matches=[Match(wm_class="LibreWolf")]),          # Firefox
+    Group("2", label="", matches=[Match(wm_class="Alacritty")]),        # Terminal (replace with your terminal's class)
+    Group("3", label="", matches=[Match(wm_class="Thunar")]),           # File Manager (replace with your file manager's class)
+    Group("4", label="", matches=[Match(wm_class="Games")]),            # Games (example for Steam)
+]
 
 widget_defaults = dict(
     font="sans",
@@ -306,10 +311,3 @@ def start_color_tools():
     # Note: xsct sets color temperature (3000K = warm). Runs natively, no sandbox issues
     subprocess.Popen(["xsct", "3000"])
 
-
-
-keys = [
-    # ... existing keybindings ...
-
-    Key([mod, "control"], "Escape", lazy.spawn("systemctl poweroff"), desc="Power off the system"),
-]
